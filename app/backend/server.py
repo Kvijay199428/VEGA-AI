@@ -2,7 +2,6 @@
 # Imports routes from separate modules for better organization
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import os
 import logging
@@ -10,6 +9,9 @@ from pathlib import Path
 
 # Import database initialization
 from database import init_database
+
+# Import middleware
+from middleware import setup_cors, get_cors_config
 
 # Import route modules
 from routes import ai_routes, settings_routes
@@ -35,6 +37,10 @@ app = FastAPI(
     description="Backend API for AI-powered code generation",
     version="2.0.0"
 )
+
+# Setup CORS middleware - MUST be called BEFORE adding routes
+setup_cors(app)
+logger.info(f"✓ CORS configured: {get_cors_config()['allowed_origins']}")
 
 # Include routers with /api prefix
 app.include_router(ai_routes.router, prefix="/api")
@@ -243,15 +249,6 @@ async def generate_with_local(request: Dict):
 
 # Include local server router
 app.include_router(local_router)
-
-# CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 # Health check endpoint
 @app.get("/health")

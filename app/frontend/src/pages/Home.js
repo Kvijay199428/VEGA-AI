@@ -25,7 +25,7 @@ const Home = () => {
             <div className="container mx-auto px-4 py-16">
                 <header className="text-center">
                     <a
-                        href="https://emergent.sh"
+                        href="/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block mb-8"

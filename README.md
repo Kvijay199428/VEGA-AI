@@ -27,8 +27,8 @@
 
 ```bash
 # Clone repository
-git clone <your-repo-url>
-cd VEGA-SOL
+git clone https://github.com/Kvijay199428/VEGA-AI.git
+cd VEGA-AI
 
 # Deploy with Docker
 docker-compose up -d --build
@@ -37,6 +37,22 @@ docker-compose up -d --build
 # Frontend: http://localhost:2808
 # Backend API: http://localhost:9991
 ```
+
+**🔴 Important: Docker Networking for Local LLM Servers**
+
+When connecting to local servers (Ollama, LM Studio) from Docker containers:
+
+```bash
+# ❌ Don't use: http://localhost:11434
+# ✅ Use instead: http://host.docker.internal:11434
+```
+
+**Why?** Inside Docker containers, `localhost` refers to the container itself, not your host machine. Use `host.docker.internal` to access services on your Windows/Mac host.
+
+**Common Local Server URLs in Docker:**
+- **Ollama:** `http://host.docker.internal:11434`
+- **LM Studio:** `http://host.docker.internal:1234`
+- **Text Generation WebUI:** `http://host.docker.internal:5000`
 
 ### Option 2: Manual Setup
 
@@ -50,9 +66,11 @@ python server.py
 **Frontend:**
 ```bash
 cd app/frontend
-npm install
+npm install --legacy-peer-deps
 npm start
 ```
+
+**Note:** For manual setup, use regular `localhost` URLs for local servers.
 
 ---
 
@@ -118,6 +136,36 @@ docker-compose restart
 **Containers:**
 - `vega-sol-backend` - Backend API (Port 9991)
 - `vega-sol-frontend` - Frontend UI (Port 2808)
+
+---
+
+## 📝 Recent Updates
+
+### v2.1.0 - CORS Fixes & Modular Architecture (Dec 2024)
+
+**🔧 CORS Issues Resolved:**
+- Fixed OPTIONS preflight request failures (400 errors)
+- Implemented `allow_origin_regex` for better Docker compatibility
+- Added explicit header whitelist (content-type, authorization, etc.)
+- Resolved FastAPI CORS middleware ordering issues
+
+**🏗️ Architecture Improvements:**
+- Created dedicated CORS middleware module (`middleware/cors.py`)
+- Separated concerns for better maintainability
+- Added comprehensive CORS configuration functions
+- Improved Docker networking documentation
+
+**🐳 Docker Enhancements:**
+- Fixed container networking for local LLM servers
+- Updated CORS to work seamlessly in containerized environment
+- Added `host.docker.internal` documentation
+- Optimized build process with `--legacy-peer-deps`
+
+**📚 Documentation:**
+- Added Docker networking guide for local servers
+- Documented CORS configuration
+- Updated deployment instructions
+- Added troubleshooting section
 
 ---
 
