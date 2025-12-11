@@ -1,0 +1,72 @@
+[
+  {
+    "id": "local-1765467213174",
+    "name": "Ollama Server",
+    "url": "http://localhost:11434",
+    "type": "ollama",
+    "description": "",
+    "addedAt": "2025-12-11T21:03:33.174113",
+    "status": "healthy",
+    "modelCount": 11,
+    "registeredModels": [
+      {
+        "id": "aya-expanse:8b",
+        "enabled": true
+      },
+      {
+        "id": "glm4:9b",
+        "enabled": true
+      },
+      {
+        "id": "yi:9b",
+        "enabled": true
+      },
+      {
+        "id": "deepseek-coder:6.7b",
+        "enabled": true
+      },
+      {
+        "id": "zephyr:7b",
+        "enabled": true
+      },
+      {
+        "id": "mistral-openorca:latest",
+        "enabled": true
+      },
+      {
+        "id": "phi4-mini-reasoning:latest",
+        "enabled": true
+      },
+      {
+        "id": "qwen2.5:7b",
+        "enabled": true
+      }
+    ],
+    "lastChecked": "2025-12-11T22:51:47.886036"
+  },
+  {
+    "id": "local-1765467221454",
+    "name": "Ollama Server (Re-register)",
+    "url": "http://localhost:11434",
+    "type": "ollama",
+    "description": "",
+    "addedAt": "2025-12-11T21:03:41.454865",
+    "status": "healthy",
+    "modelCount": 11,
+    "registeredModels": [
+      {
+        "id": "phi3:latest",
+        "enabled": true
+      },
+      {
+        "id": "granite3.3:8b",
+        "enabled": true
+      },
+      {
+        "id": "dolphin3:8b",
+        "enabled": true
+      }
+    ],
+    "lastChecked": "2025-12-11T22:51:48.012146"
+  }
+]

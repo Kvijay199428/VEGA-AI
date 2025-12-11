@@ -1,0 +1,68 @@
+{
+    "description": "VEGA AI System Prompts Configuration",
+    "version": "1.0.0",
+    "settings": {
+        "default_temperature": 0.3,
+        "code_max_tokens": 2048,
+        "question_max_tokens": 1024,
+        "default_top_p": 0.9,
+        "recommended_models": {
+            "free": [
+                "meta-llama/llama-3.1-8b-instruct:free",
+                "meta-llama/llama-3.1-70b-instruct:free"
+            ],
+            "paid": [
+                "anthropic/claude-3-opus",
+                "anthropic/claude-3-sonnet"
+            ]
+        }
+    },
+    "prompt_types": {
+        "core": {
+            "description": "Standard code generation for general purposes",
+            "use_case": "Default for most code generation tasks",
+            "temperature": 0.3
+        },
+        "advanced": {
+            "description": "Advanced production-grade code with comprehensive documentation",
+            "use_case": "Complex systems, production deployments",
+            "temperature": 0.3
+        },
+        "finance": {
+            "description": "Financial trading and billing systems",
+            "use_case": "Options analysis, trading systems, billing",
+            "temperature": 0.2
+        },
+        "minimal": {
+            "description": "Minimal context for token efficiency",
+            "use_case": "Quick code generation, simple tasks",
+            "temperature": 0.3
+        }
+    },
+    "language_configs": {
+        "python": {
+            "file_extensions": [
+                ".py"
+            ],
+            "default_style": "pep8",
+            "type_hints_required": true
+        },
+        "javascript": {
+            "file_extensions": [
+                ".js",
+                ".jsx",
+                ".ts",
+                ".tsx"
+            ],
+            "default_style": "eslint",
+            "type_hints_required": false
+        },
+        "sql": {
+            "file_extensions": [
+                ".sql"
+            ],
+            "default_style": "postgresql",
+            "type_hints_required": false
+        }
+    }
+}

@@ -1,0 +1,20 @@
+
+# Make the server directly executable
+if __name__ == "__main__":
+    import uvicorn
+    
+    # Get host and port from environment or use defaults
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "9991"))
+    
+    logger.info(f"Starting AI Code Generator Backend Server...")
+    logger.info(f"Server will run on http://{host}:{port}")
+    logger.info(f"API Documentation: http://{host}:{port}/docs")
+    
+    uvicorn.run(
+        "server:app",
+        host=host,
+        port=port,
+        reload=True,
+        log_level="info"
+    )

@@ -1,0 +1,70 @@
+import requests
+
+@router.post("/test-openrouter-key/{key_id}")
+async def test_specific_openrouter_key(key_id: int):
+    """Test a specific API key by making a request to OpenRouter"""
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
+        
+        # Get the specific key
+        cursor.execute("""
+            SELECT api_key FROM openrouter_settings 
+            WHERE id = ? AND user_id = ?
+        """, (key_id, "default"))
+        row = cursor.fetchone()
+        conn.close()
+        
+        if not row:
+            return {
+                "success": False,
+                "message": "API key not found"
+            }
+        
+        # Decrypt the key
+        api_key = decrypt_data(row[0])
+        
+        # Test the key with OpenRouter API
+        try:
+            response = requests.get(
+                "https://openrouter.ai/api/v1/models",
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "HTTP-Referer": "http://localhost:9991",
+                    "X-Title": "AI Code Generator"
+                },
+                timeout=10
+            )
+            
+            if response.status_code == 200:
+                return {
+                    "success": True,
+                    "message": "API key is valid and working!"
+                }
+            elif response.status_code == 401:
+                return {
+                    "success": False,
+                    "message": "API key is invalid or expired"
+                }
+            else:
+                return {
+                    "success": False,
+                    "message": f"Unexpected response: {response.status_code}"
+                }
+        except requests.exceptions.Timeout:
+            return {
+                "success": False,
+                "message": "Request timed out. Please check your internet connection."
+            }
+        except requests.exceptions.RequestException as e:
+            return {
+                "success": False,
+                "message": f"Network error: {str(e)}"
+            }
+            
+    except Exception as e:
+        logger.error(f"Error testing key: {e}")
+        return {
+            "success": False,
+            "message": f"Error: {str(e)}"
+        }

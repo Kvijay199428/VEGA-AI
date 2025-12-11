@@ -1,0 +1,31 @@
+# Backend Dockerfile for VEGA AI
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy backend requirements
+COPY app/backend/requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy backend code
+COPY app/backend/ .
+
+# Create database directory
+RUN mkdir -p DB
+
+# Expose backend port
+EXPOSE 9991
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+
+# Run the backend server
+CMD ["python", "server.py"]
